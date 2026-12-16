@@ -1,0 +1,344 @@
+\documentclass[12pt]{article}
+
+% --- PAQUETES DE FORMATO Y GEOMETRÍA ---
+\usepackage[a4paper, total={170mm,257mm}, left=20mm, top=20mm]{geometry}
+\usepackage[spanish, es-tabla]{babel}
+
+% --- PAQUETES MATEMÁTICOS ---
+\usepackage{amsmath, amssymb}
+
+% --- TABLAS Y GRÁFICOS ---
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tabularx, array}
+\usepackage{caption}
+\captionsetup[table]{skip=10pt} % Separa el título de todas las tablas}
+
+% --- COLORES Y ENLACES INTERACTIVOS ---
+\usepackage{xcolor}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=codegreen,
+    urlcolor=cyan,
+    pdfauthor={Ing. XXX}, % Añade tu nombre
+    pdftitle={Memoria de Cálculo Estructural}
+}
+
+% --- NUMERACIÓN "X DE Y" Y ENCABEZADOS DE PÁGINA ---
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[L]{\small\textbf{Memoria de Cálculo Estructural}}
+\fancyhead[R]{\small\textbf{Ing. XXX}} % Añade tu nombre
+\fancyfoot[R]{\small\textbf{Página \thepage\ de \pageref{LastPage}}}
+
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% =========================================================
+% INICIO DEL DOCUMENTO
+% =========================================================
+\begin{document}
+
+\title{\textbf{MEMORIA DE CÁLCULO ESTRUCTURAL}}
+\author{\textbf{Ing. XXX}} % Añade tu nombre
+\date{\today}
+
+\maketitle
+\thispagestyle{fancy}
+% ---------------------------------------------------------
+\section{Memoria Descriptiva}
+
+En la presente sección se establecen los antecedentes y parámetros generales que sirven de base para el desarrollo del proyecto estructural. A continuación, se detalla la identificación de la obra, los datos de propiedad y su ubicación geográfica, seguidos de una síntesis de la distribución arquitectónica y los criterios generales considerados para el análisis y diseño de la edificación.
+
+\subsection{Datos Generales e Identificación del Proyecto}
+
+En la Tabla~\ref{tab:datos_generales} se resumen los datos administrativos, de localización y los parámetros técnicos fundamentales que definen el alcance de la obra y sirven de base para el análisis y diseño estructural.
+
+\begin{table}[H]
+    \centering
+    \caption{Identificación del Proyecto y Parámetros Generales}
+    \label{tab:datos_generales}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\linewidth}{|>{\bfseries}p{5.2cm}|X|}
+        \hline
+        Atributo del Proyecto & Información Registrada en Planos y Memoria de Cálculo \\
+        \hline
+        Nombre de la Obra & Vivienda Unifamiliar (XXX) \\
+        \hline
+        Uso Previsto & Residencial Unifamiliar (XXX Nivel) \\
+        \hline
+        Propietario(s) & XXX (Doc. Identidad: XXX) \\
+        \hline
+        Profesional Proyectista & Ing. XXX \newline Registro Profesional: XXX \\ % Añade tu nombre
+        \hline
+        Ubicación Geográfica & XXX, Ciudad / Estado / País \\
+        \hline
+        Amenaza Sísmica & Zona Sísmica XXX — Aceleración horizontal $A_0 = XXX$ \cite{3} \\
+        \hline
+        Área de Construcción & $XXX\text{ m}^2$ (Planta de $XXX\text{ m} \times XXX\text{ m}$) \\
+        \hline
+        Planos de Referencia & Hoja XXX (Escala 1:XXX) \\
+        \hline
+        Fecha de Elaboración & XXX de 20XX \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+\subsection{Descripción General y Distribución Arquitectónica}
+
+En esta sección se describe brevemente el alcance de la edificación, el sistema estructural propuesto y la distribución espacial de los ambientes.
+
+\begin{table}[H]
+    \centering
+    \caption{Cuadro Resumen de Ambientes y Dimensiones Arquitectónicas}
+    \label{tab:ambientes}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\linewidth}{|l|c|>{\raggedright\arraybackslash}p{3.8cm}|X|}
+        \hline
+        \textbf{Ambiente / Espacio} & \textbf{Ejes} & \textbf{Dimensiones} & \textbf{Observaciones / Equipamiento} \\
+        \hline
+        Sala / Comedor & Ejes X-X / X-X & $XXX\text{ m} \times XXX\text{ m}$ & Puerta principal de $XXX\text{ m}$; ventanas laterales. \\
+        \hline
+        Cocina & Ejes X-X / X-X & $XXX\text{ m} \times XXX\text{ m}$ & Área de mesón y equipamiento básico. \\
+        \hline
+        Habitación Principal & Ejes X-X / X-X & $XXX\text{ m} \times XXX\text{ m}$ & Puerta de $XXX\text{ m}$; ventana hacia fachada. \\
+        \hline
+        Baño & Ejes X-X / X-X & $XXX\text{ m} \times XXX\text{ m}$ & Piezas sanitarias estándar. \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------
+\section{Elementos Estructurales del Techo}
+
+En esta sección se desarrolla el análisis y diseño estructural de los elementos principales que conforman el sistema de cubierta, tales como correas y vigas de techo. A partir de la cuantificación de las acciones permanentes y variables actuantes, se evalúan las solicitaciones internas de corte y flexión, verificando tanto la capacidad resistente de los perfiles propuestos como el cumplimiento de las deformaciones admisibles en servicio.
+
+\subsection{Cálculo de Correas de Techo}
+
+Para el análisis de cargas permanentes y variables se toman como referencia las acciones mínimas establecidas en la normativa vigente \cite{1}. El sistema de cubierta liviana soportará las siguientes cargas:
+
+\begin{table}[H]
+    \centering
+    \caption{Análisis de Cargas Permanentes en Techo}
+    \label{tab:cargas_muertas_techo}
+    \begin{tabular}{|l|c|c|}
+        \hline
+        \textbf{Material / Elemento} & \textbf{Carga} & \textbf{Unidad} \\
+        \hline
+        Lámina de cubierta liviana & XXX & $\text{kgf/m}^2$ \\
+        Peso propio estimado de correas metálicas & XXX & $\text{kgf/m}^2$ \\
+        Instalaciones eléctricas, sujeciones y accesorios & XXX & $\text{kgf/m}^2$ \\
+        \hline
+        \textbf{Total Carga Permanente ($CP$)} & \textbf{XXX} & $\mathbf{kgf/m^2}$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+De acuerdo con la normativa aplicable \cite{1}, la carga variable mínima estipulada para cubiertas livianas inaccesibles es de $CV = XXX\text{ kgf/m}^2$. La demanda última de diseño se determina mediante la combinación de acciones mayoradas:
+
+\begin{equation}
+    q_u = 1.2\,CP + 1.6\,CV = 1.2\,(XXX) + 1.6\,(XXX) = XXX\text{ kgf/m}^2
+    \label{ecu:qu}
+\end{equation}
+
+Multiplicando por la separación entre correas ($s = XXX\text{ m}$), se obtiene la carga lineal de diseño:
+
+\begin{equation}
+    w_u = q_u \times s = XXX\text{ kgf/m}^2 \times XXX\text{ m} = XXX\text{ kgf/m}
+\end{equation}
+
+% Reemplaza 'example-image-a' por la ruta de tu imagen (ej. images/momento.png)
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{example-image-a}
+    \caption{Gráfico de ejemplo demostrativo: Diagrama de Momento Flector en Correas.}
+    \label{fig:MFC_1}
+\end{figure}
+
+Con base en el momento máximo obtenido ($|M_u| = XXX\text{ kgf}\cdot\text{cm}$), se evalúa un perfil metálico de dimensiones $XXX \times XXX \times XXX\text{ mm}$ ($S_x = XXX\text{ cm}^3$, $F_y = XXX\text{ kgf/cm}^2$). El momento resistente de diseño ($\phi = 0.90$) según \cite{2} es:
+
+\begin{equation}
+    \phi M_n = \phi \cdot F_y \cdot S_x = 0.90 \times XXX \times XXX = XXX\text{ kgf}\cdot\text{cm}
+\end{equation}
+
+Verificando la relación demanda/capacidad y el Estado Límite de Servicio ($\delta_{\text{perm}} = L/240$):
+
+\begin{equation}
+    \frac{|M_u|}{\phi M_n} = XXX \le 1.00 \quad \longrightarrow \quad \textbf{CUMPLE}
+\end{equation}
+
+\begin{equation}
+    \delta_{\text{act}} = XXX\text{ mm} \le \delta_{\text{perm}} = XXX\text{ mm} \quad \longrightarrow \quad \textbf{CUMPLE}
+\end{equation}
+
+\subsection{Cálculo de Vigas Principales de Techo}
+
+A partir de la reacción máxima transferida por las correas ($R_{\text{máx}} = XXX\text{ kgf}$) distribuida en la separación $s = XXX\text{ m}$, se obtiene la carga lineal sobre la viga principal:
+
+\begin{equation}
+    w_u = \frac{R_{\text{máx}}}{s} = \frac{XXX\text{ kgf}}{XXX\text{ m}} = XXX\text{ kgf/m}
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{example-image-b}
+    \caption{Gráfico de ejemplo demostrativo: Diagrama de Solicitaciones en Viga Principal.}
+    \label{fig:MFV_1}
+\end{figure}
+
+Evaluando el perfil propuesto de $XXX \times XXX \times XXX\text{ mm}$ ($S_x = XXX\text{ cm}^3$) frente al momento máximo actuante ($|M_u| = XXX\text{ kgf}\cdot\text{cm}$):
+
+\begin{equation}
+    \frac{|M_u|}{\phi M_n} = XXX \le 1.00 \quad \longrightarrow \quad \textbf{CUMPLE}
+\end{equation}
+
+% ---------------------------------------------------------
+\section{Elementos Estructurales Verticales (Columnas)}
+
+Se evalúa la capacidad resistente a compresión axial de la columna más solicitada, con una altura libre de $L = XXX\text{ m}$ y una carga axial mayorada de $P_u = XXX\text{ kgf}$. Se propone un perfil de $XXX \times XXX \times XXX\text{ mm}$ con las siguientes propiedades:
+
+\begin{itemize}
+    \item Límite de fluencia del acero: $F_y = XXX\text{ kgf/cm}^2$
+    \item Módulo de elasticidad: $E = XXX\text{ kgf/cm}^2$
+    \item Área transversal bruta: $A_g = XXX\text{ cm}^2$
+    \item Radio de giro: $r_x = r_y = XXX\text{ cm}$
+\end{itemize}
+
+Verificando la relación de esbeltez ($\lambda = K \cdot L / r$) y la tensión crítica de pandeo ($F_{cr}$) bajo criterios de diseño en acero \cite{2}:
+
+\begin{equation}
+    \lambda = \frac{K \cdot L}{r} = \frac{XXX\text{ cm}}{XXX\text{ cm}} = XXX \le 200 \quad \longrightarrow \quad \textbf{CUMPLE}
+\end{equation}
+
+\begin{equation}
+    \phi_c P_n = \phi_c \cdot A_g \cdot F_{cr} = 0.90 \times XXX \times XXX = XXX\text{ kgf}
+\end{equation}
+
+\begin{equation}
+    \text{Ratio} = \frac{P_u}{\phi_c P_n} = \frac{XXX\text{ kgf}}{XXX\text{ kgf}} = XXX \le 1.00 \quad \longrightarrow \quad \textbf{CUMPLE}
+\end{equation}
+
+% ---------------------------------------------------------
+\section{Diseño del Sistema de Fundaciones}
+
+En la presente sección se desarrolla el dimensionamiento y verificación estructural de los elementos que conforman la infraestructura y el sistema de cimentación de la edificación, tales como zapatas aisladas, pedestales y vigas de riostra. A partir de las cargas axiales transmitidas por la superestructura y de la capacidad portante admisible del terreno, se determinan las dimensiones en planta, los espesores mínimos y los requerimientos de acero de refuerzo longitudinal y transversal, garantizando tanto la estabilidad global frente a asentamientos como el confinamiento sismorresistente exigido por la normativa vigente.
+
+\subsection{Cálculo y Dimensionamiento de Zapata Aislada}
+
+Para el diseño de la cimentación superficial se considera una capacidad portante admisible del terreno de $q_{\text{adm}} = XXX\text{ kgf/cm}^2$, concreto de resistencia especificada a la compresión $f'_c = XXX\text{ kgf/cm}^2$ y acero de refuerzo con límite de fluencia $F_y = XXX\text{ kgf/cm}^2$.
+
+\begin{itemize}
+    \item \textbf{Carga axial última de diseño ($P_u$):} $XXX\text{ kgf}$.
+    \item \textbf{Capacidad admisible del suelo ($q_{\text{adm}}$):} $XXX\text{ kgf/cm}^2$.
+\end{itemize}
+
+\subsubsection{Dimensionamiento Geométrico y Presión de Contacto}
+El área mínima requerida en planta bajo la acción axial transmitida por la columna se determina mediante:
+
+\begin{equation}
+    A_{\text{req}} = \frac{P_u}{q_{\text{adm}}} = \frac{XXX\text{ kgf}}{XXX\text{ kgf/cm}^2} = XXX\text{ cm}^2
+\end{equation}
+
+Por criterios de constructibilidad, rigidez y requisitos normativos en zonas sísmicas \cite{3, 4}, se adoptan dimensiones mínimas en planta de:
+
+\begin{equation}
+    B \times B = XXX\text{ cm} \times XXX\text{ cm} \quad (A_{\text{real}} = XXX\text{ cm}^2)
+\end{equation}
+
+Verificando la presión de contacto resultante sobre el suelo de fundación:
+
+\begin{equation}
+    q_u = \frac{P_u}{B \times B} = \frac{XXX\text{ kgf}}{XXX\text{ cm} \times XXX\text{ cm}} = XXX\text{ kgf/cm}^2 \le q_{\text{adm}} \quad \longrightarrow \quad \textbf{CUMPLE}
+\end{equation}
+
+\subsubsection{Espesor y Acero de Refuerzo de la Zapata}
+Considerando un espesor total $h = XXX\text{ cm}$ y un recubrimiento libre normativo contra el terreno de $r = XXX\text{ cm}$ \cite{4}, se obtiene un peralte efectivo $d = XXX\text{ cm}$. Verificando la cuantía mínima por retracción y temperatura ($\rho_{\text{mín}} = 0.0018$):
+
+\begin{equation}
+    A_{s,\text{mín}} = 0.0018 \cdot B \cdot d = 0.0018 \times XXX\text{ cm} \times XXX\text{ cm} = XXX\text{ cm}^2
+\end{equation}
+
+Se dispone como refuerzo inferior en ambas direcciones una parrilla ortogonal de \textbf{XXX cabillas \O{} XXX'' @ XXX cm} ($A_s = XXX\text{ cm}^2$).
+
+\subsection{Diseño del Pedestal de Fundación}
+
+El pedestal funciona como elemento de transición y confinamiento entre la zapata aislada y el arranque de la columna, garantizando la longitud de desarrollo de los pernos de anclaje y una adecuada rigidez en la base.
+
+\begin{itemize}
+    \item \textbf{Sección transversal adoptada:} $XXX\text{ cm} \times XXX\text{ cm}$ ($A_g = XXX\text{ cm}^2$).
+    \item \textbf{Altura libre estimada:} $h_{\text{pedestal}} = XXX\text{ cm}$.
+    \item \textbf{Carga axial actuante ($P_u$):} $XXX\text{ kgf}$.
+\end{itemize}
+
+\subsubsection{Refuerzo Longitudinal y Confinamiento Transversal}
+De acuerdo con los criterios de diseño en concreto armado para elementos sometidos a compresión \cite{4}, se verifica el acero longitudinal mínimo ($\rho_{st,\text{mín}} = 0.01$):
+
+\begin{equation}
+    A_{st,\text{mín}} = 0.01 \times A_g = 0.01 \times XXX\text{ cm}^2 = XXX\text{ cm}^2
+\end{equation}
+
+Se adopta una armadura longitudinal de \textbf{XXX cabillas \O{} XXX''} ($A_{st} = XXX\text{ cm}^2$) complementada con los pernos de anclaje de la placa base. Para el confinamiento transversal se colocan estribos cerrados de \textbf{\O{} XXX''} con ganchos sísmicos a $135^\circ$ \cite{3}, espaciados a \textbf{@ XXX cm} en el tramo central y densificados a \textbf{@ XXX cm} en las zonas nodales.
+
+\subsection{Diseño de las Vigas de Riostra}
+
+Las vigas de riostra interconectan los pedestales en las dos direcciones principales de la edificación para controlar desplazamientos relativos horizontales, mitigar asentamientos diferenciales y absorber fuerzas axiales inducidas por la acción sísmica \cite{3}.
+
+\begin{itemize}
+    \item \textbf{Sección transversal adoptada:} $XXX\text{ cm} \times XXX\text{ cm}$ ($A_g = XXX\text{ cm}^2$).
+    \item \textbf{Demanda axial sísmica de diseño:} Se considera una solicitación de tracción o compresión equivalente al $10\%$ de la carga axial máxima de la columna adyacente:
+    \begin{equation}
+        P_{\text{ax,riostra}} = 0.10 \times P_u = 0.10 \times XXX\text{ kgf} = XXX\text{ kgf}
+    \end{equation}
+\end{itemize}
+
+\subsubsection{Refuerzo Longitudinal y Transversal de la Riostra}
+Para garantizar ductilidad e integridad estructural en los nudos con el pedestal bajo criterios sismorresistentes \cite{3, 4}, se disponen \textbf{XXX barras continuas de \O{} XXX''} ($A_s = XXX\text{ cm}^2$), confinadas mediante estribos cerrados de \textbf{\O{} XXX''} con ganchos a $135^\circ$, espaciados a \textbf{@ XXX cm} en los extremos de confinamiento y a \textbf{@ XXX cm} en la zona central.
+
+\subsection{Resumen del Sistema de Fundaciones}
+
+A continuación, en la Tabla~\ref{tab:resumen_fundaciones}, se consolida el cuadro resumen con las dimensiones geométricas, el acero de refuerzo principal y el detalle de confinamiento transversal adoptados para cada uno de los elementos que integran el sistema de cimentación de la obra.
+
+\begin{table}[H]
+    \centering
+    \caption{Resumen General del Sistema de Fundaciones}
+    \label{tab:resumen_fundaciones}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\linewidth}{|l|c|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+        \hline
+        \textbf{Elemento} & \textbf{Sección (b x h)} & \textbf{Refuerzo Principal} & \textbf{Confinamiento / Estribos} \\
+        \hline
+        Zapata Aislada & XXX x XXX x XXX cm & XXX \O{} XXX'' @ XXX cm (ambos sentidos) & N/A \\
+        \hline
+        Pedestal & XXX x XXX cm & XXX \O{} XXX'' + esperas & \O{} XXX'' @ XXX cm (nodos @ XXX cm) \\
+        \hline
+        Viga de Riostra & XXX x XXX cm & XXX \O{} XXX'' (longitudinales) & \O{} XXX'' @ XXX cm (extremos @ XXX cm) \\
+        \hline
+    \end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------
+\begin{thebibliography}{9}
+
+    \bibitem{1} 
+    Normativa de Acciones Mínimas para el Proyecto de Edificaciones (Ej. COVENIN 2002-88 / ASCE 7).
+
+    \bibitem{2} 
+    Normativa de Estructuras de Acero para Edificaciones (Ej. COVENIN 1618 / AISC 360).
+
+    \bibitem{3} 
+    Normativa de Edificaciones Sismorresistentes (Ej. COVENIN 1756).
+
+    \bibitem{4} 
+    Normativa de Estructuras de Concreto Armado (Ej. COVENIN 1753 / ACI 318).
+
+\end{thebibliography}
+
+\end{document}
