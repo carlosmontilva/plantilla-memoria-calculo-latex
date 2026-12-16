@@ -25,4 +25,4 @@ Plantilla base estandarizada en **LaTeX** para la elaboración de memorias de c�
 ## 👤 Autor
 
 **Ing. Carlos Montilva** — Ingeniero en Construcción Civil | Cálculo Estructural y Automatización  
-🔗 [Conecta conmigo en LinkedIn](https://www.linkedin.com/in/carlos-montilva/)
+🔗 [Conecta conmigo en LinkedIn](https://www.linkedin.com/in/carlosmontilva-ing/)
